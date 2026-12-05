@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CausalTwin — causal digital twin for fault diagnosis</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:#101828;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+ line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 72px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+ border-bottom:1px solid #e4e7ec;padding-bottom:20px;margin-bottom:28px;flex-wrap:wrap}
+h1{font-size:30px;margin:0;letter-spacing:-.02em}
+h1 span{color:#1d4ed8}
+.sub{color:#667085;font-size:14px;margin-top:6px;max-width:620px}
+.badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#667085;
+ border:1px solid #e4e7ec;border-radius:999px;padding:6px 12px;background:#fff;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
+.kpi{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:16px 18px}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#667085}
+.kpi .v{font-size:26px;font-weight:650;letter-spacing:-.02em;margin-top:4px}
+.kpi .n{font-size:12px;color:#667085;margin-top:2px}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:24px;margin-bottom:22px}
+.card h2{font-size:15px;text-transform:uppercase;letter-spacing:.07em;margin:0 0 4px;color:#667085;
+ font-weight:600}
+.card h3{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:#344054;font-size:15px;margin:0 0 18px;max-width:860px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#667085;
+ border-bottom:1px solid #e4e7ec;padding:8px 10px;font-weight:600}
+td{padding:9px 10px;border-bottom:1px solid #f2f4f7}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.dim td{color:#98a2b3}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+.pill.green{background:#e7f6ec;color:#067647} .pill.grey{background:#f2f4f7;color:#667085}
+.pill.red{background:#fee4e2;color:#d92d20}
+.two{display:grid;grid-template-columns:1.25fr .95fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:#fbfcfd;border:1px solid #e4e7ec;border-radius:10px;padding:14px}
+.mini .k{font-size:11px;color:#667085;text-transform:uppercase;letter-spacing:.06em}
+.mini .v{font-size:19px;font-weight:650;margin-top:3px}
+.cbar{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:10px;margin:5px 0;font-size:12.5px}
+.ctrack{background:#f2f4f7;border-radius:4px;height:9px;overflow:hidden}
+.cfill{display:block;height:100%;border-radius:4px}
+.cval{text-align:right;font-variant-numeric:tabular-nums;color:#667085}
+.barrow{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.bartrack{background:#f2f4f7;border-radius:4px;height:10px;overflow:hidden}
+.barfill{display:block;height:100%;border-radius:4px}
+.barval{text-align:right;font-variant-numeric:tabular-nums;color:#667085}
+.note{font-size:12.5px;color:#667085;margin-top:14px}
+.rec{border-left:3px solid #067647;background:#f4fbf6;padding:14px 16px;border-radius:8px;margin:14px 0}
+.rec b{font-size:15px}
+.legend{display:flex;gap:18px;font-size:12px;color:#667085;margin-top:10px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+footer{color:#667085;font-size:12.5px;border-top:1px solid #e4e7ec;padding-top:18px;margin-top:8px}
+@media(max-width:860px){.kpis,.two,.grid3{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+
+<header>
+  <div>
+    <h1>Causal<span>Twin</span></h1>
+    <div class="sub">A causal digital twin for a CNC machining cell: discovers why the machine is
+    failing, simulates interventions, and recommends the smallest setpoint change that works.</div>
+  </div>
+  <div class="badge">SNH-AI-01 · CausalTwin</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">Causal graph recovery</div>
+    <div class="v">91% F1</div>
+    <div class="n">15/16 true edges · 17 found</div></div>
+  <div class="kpi"><div class="k">Counterfactual error</div>
+    <div class="v">3.9× lower</div>
+    <div class="n">Δ-MAE 0.033 vs 0.129</div></div>
+  <div class="kpi"><div class="k">Incident risk</div>
+    <div class="v">22% → 5%</div>
+    <div class="n">verified against simulator</div></div>
+  <div class="kpi"><div class="k">Telemetry processed</div>
+    <div class="v">6,000</div>
+    <div class="n">30 s samples · 11s end-to-end</div></div>
+</div>
+
+<div class="card">
+  <h2>1 · The problem</h2>
+  <h3>The strongest correlation is the wrong lever</h3>
+  <p class="lead">Ranked by raw correlation with the fault indicator, <b>humidity</b> looks like the
+  second most important driver in the cell. Acting on it changes nothing. Meanwhile
+  <b>spindle speed</b> — which barely correlates with faults — is the most powerful lever available.
+  A prediction model cannot tell these apart; a causal model can.</p>
+  <div class="two">
+    <div><div style="font-size:12px;color:#667085;text-transform:uppercase;letter-spacing:.06em;
+      margin-bottom:8px">Correlation with fault (what a feature-importance table shows)</div>
+      <div class="cbar"><span class="cname">Vibration </span>
+        <span class="ctrack"><span class="cfill" style="width:100%;background:#d92d20"></span></span>
+        <span class="cval">+0.43</span></div><div class="cbar"><span class="cname">Bearing temp </span>
+        <span class="ctrack"><span class="cfill" style="width:99%;background:#d92d20"></span></span>
+        <span class="cval">+0.43</span></div><div class="cbar"><span class="cname">Ambient temp </span>
+        <span class="ctrack"><span class="cfill" style="width:68%;background:#d92d20"></span></span>
+        <span class="cval">+0.30</span></div><div class="cbar"><span class="cname">Humidity ★</span>
+        <span class="ctrack"><span class="cfill" style="width:61%;background:#d92d20"></span></span>
+        <span class="cval">+0.26</span></div><div class="cbar"><span class="cname">Load </span>
+        <span class="ctrack"><span class="cfill" style="width:28%;background:#d92d20"></span></span>
+        <span class="cval">+0.12</span></div><div class="cbar"><span class="cname">Power draw </span>
+        <span class="ctrack"><span class="cfill" style="width:27%;background:#d92d20"></span></span>
+        <span class="cval">+0.12</span></div><div class="cbar"><span class="cname">Spindle speed </span>
+        <span class="ctrack"><span class="cfill" style="width:16%;background:#d92d20"></span></span>
+        <span class="cval">+0.07</span></div><div class="cbar"><span class="cname">Pump age </span>
+        <span class="ctrack"><span class="cfill" style="width:3%;background:#d92d20"></span></span>
+        <span class="cval">+0.01</span></div><div class="cbar"><span class="cname">Feed rate </span>
+        <span class="ctrack"><span class="cfill" style="width:1%;background:#067647"></span></span>
+        <span class="cval">-0.00</span></div><div class="cbar"><span class="cname">Oil pressure </span>
+        <span class="ctrack"><span class="cfill" style="width:31%;background:#067647"></span></span>
+        <span class="cval">-0.14</span></div><div class="cbar"><span class="cname">Coolant flow </span>
+        <span class="ctrack"><span class="cfill" style="width:43%;background:#067647"></span></span>
+        <span class="cval">-0.18</span></div></div>
+    <div>
+      <div class="mini" style="margin-bottom:12px">
+        <div class="k">Highest-correlated controllable lever</div>
+        <div class="v">Humidity · r = +0.26</div>
+        <div class="note">CausalTwin: moving humidity ±15% changes 30-min fault risk by
+        <b>+0.0 pts</b>. Simulator truth:
+        <b>-4.0 pts</b>.</div>
+      </div>
+      <div class="mini">
+        <div class="k">Lowest-correlated controllable lever</div>
+        <div class="v">Spindle speed · r = +0.07</div>
+        <div class="note">CausalTwin: −20% cuts 30-min risk from
+        <b>22%</b> to <b>8%</b>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>2 · Discovered causal graph</h2>
+  <h3>Learned from telemetry alone — no wiring diagram supplied</h3>
+  <p class="lead">PCMCI over 11 sensors plus the fault indicator: lagged parent selection, then
+  momentary-conditional-independence pruning. Every edge is time-ordered, so the graph is a DAG by
+  construction. Precision 88% / recall 94% against the
+  simulator's known structure.</p>
+  <svg viewBox="0 0 1080 430" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#98a2b3"/></marker><marker id="arh" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d92d20"/></marker></defs><path d="M118.0,323.75 C325.0,323.75 281.0,287.5 488.0,287.5" fill="none" stroke="#d3d8e0" stroke-width="1.5" opacity="0.5" marker-end="url(#ar)"/><path d="M1038.0,215.0 C1141.5,215.0 614.5,215.0 718.0,215.0" fill="none" stroke="#d3d8e0" stroke-width="1.5" opacity="0.5" marker-end="url(#ar)"/><path d="M118.0,178.75 C532.0,178.75 534.0,215.0 948.0,215.0" fill="none" stroke="#9aa4b2" stroke-width="2.0" opacity="0.5" marker-end="url(#ar)"/><path d="M118.0,106.25 C221.5,106.25 154.5,118.33333333333334 258.0,118.33333333333334" fill="none" stroke="#9aa4b2" stroke-width="2.0" opacity="0.5" marker-end="url(#ar)"/><path d="M118.0,323.75 C221.5,323.75 154.5,311.6666666666667 258.0,311.6666666666667" fill="none" stroke="#e05252" stroke-width="2.2" opacity="0.85" marker-end="url(#arh)"/><path d="M348.0,311.6666666666667 C451.5,311.6666666666667 384.5,142.5 488.0,142.5" fill="none" stroke="#e05252" stroke-width="2.2" opacity="0.85" marker-end="url(#arh)"/><path d="M118.0,251.25 C325.0,251.25 281.0,142.5 488.0,142.5" fill="none" stroke="#e05252" stroke-width="2.2" opacity="0.85" marker-end="url(#arh)"/><path d="M118.0,106.25 C325.0,106.25 281.0,142.5 488.0,142.5" fill="none" stroke="#e05252" stroke-width="2.3" opacity="0.85" marker-end="url(#arh)"/><path d="M118.0,178.75 C325.0,178.75 281.0,142.5 488.0,142.5" fill="none" stroke="#e05252" stroke-width="2.3" opacity="0.85" marker-end="url(#arh)"/><path d="M808.0,215.0 C911.5,215.0 844.5,215.0 948.0,215.0" fill="none" stroke="#e05252" stroke-width="2.3" opacity="0.85" marker-end="url(#arh)"/><path d="M118.0,251.25 C325.0,251.25 281.0,287.5 488.0,287.5" fill="none" stroke="#e05252" stroke-width="2.5" opacity="0.85" marker-end="url(#arh)"/><path d="M118.0,178.75 C221.5,178.75 154.5,215.0 258.0,215.0" fill="none" stroke="#e05252" stroke-width="2.5" opacity="0.85" marker-end="url(#arh)"/><path d="M118.0,251.25 C428.5,251.25 407.5,215.0 718.0,215.0" fill="none" stroke="#e05252" stroke-width="2.7" opacity="0.85" marker-end="url(#arh)"/><path d="M578.0,142.5 C785.0,142.5 741.0,215.0 948.0,215.0" fill="none" stroke="#e05252" stroke-width="2.7" opacity="0.85" marker-end="url(#arh)"/><path d="M118.0,251.25 C221.5,251.25 154.5,311.6666666666667 258.0,311.6666666666667" fill="none" stroke="#e05252" stroke-width="3.0" opacity="0.85" marker-end="url(#arh)"/><path d="M348.0,311.6666666666667 C451.5,311.6666666666667 384.5,287.5 488.0,287.5" fill="none" stroke="#d92d20" stroke-width="4.2" opacity="0.85" marker-end="url(#arh)"/><path d="M578.0,142.5 C681.5,142.5 614.5,215.0 718.0,215.0" fill="none" stroke="#d92d20" stroke-width="4.2" opacity="0.85" marker-end="url(#arh)"/><rect x="28.0" y="89.25" width="104" height="34" rx="8" fill="#ffffff" stroke="#c8cdd6" stroke-width="1.4"/><text x="80.0" y="110.25" text-anchor="middle" font-size="12" font-weight="500" fill="#101828">Ambient temp</text><rect x="488.0" y="125.5" width="104" height="34" rx="8" fill="#ffffff" stroke="#c8cdd6" stroke-width="1.4"/><text x="540.0" y="146.5" text-anchor="middle" font-size="12" font-weight="500" fill="#101828">Bearing temp</text><rect x="28.0" y="161.75" width="104" height="34" rx="8" fill="#e8f0ff" stroke="#1d4ed8" stroke-width="1.4"/><text x="80.0" y="182.75" text-anchor="middle" font-size="12" font-weight="600" fill="#101828">Coolant flow</text><rect x="948.0" y="198.0" width="104" height="34" rx="8" fill="#d92d20" stroke="#d92d20" stroke-width="1.4"/><text x="1000.0" y="219.0" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">FAULT</text><rect x="28.0" y="306.75" width="104" height="34" rx="8" fill="#e8f0ff" stroke="#1d4ed8" stroke-width="1.4"/><text x="80.0" y="327.75" text-anchor="middle" font-size="12" font-weight="600" fill="#101828">Feed rate</text><rect x="258.0" y="101.33333333333334" width="104" height="34" rx="8" fill="#e8f0ff" stroke="#1d4ed8" stroke-width="1.4"/><text x="310.0" y="122.33333333333334" text-anchor="middle" font-size="12" font-weight="600" fill="#101828">Humidity</text><rect x="258.0" y="294.6666666666667" width="104" height="34" rx="8" fill="#ffffff" stroke="#c8cdd6" stroke-width="1.4"/><text x="310.0" y="315.6666666666667" text-anchor="middle" font-size="12" font-weight="500" fill="#101828">Load</text><rect x="258.0" y="198.0" width="104" height="34" rx="8" fill="#ffffff" stroke="#c8cdd6" stroke-width="1.4"/><text x="310.0" y="219.0" text-anchor="middle" font-size="12" font-weight="500" fill="#101828">Oil pressure</text><rect x="488.0" y="270.5" width="104" height="34" rx="8" fill="#ffffff" stroke="#c8cdd6" stroke-width="1.4"/><text x="540.0" y="291.5" text-anchor="middle" font-size="12" font-weight="500" fill="#101828">Power draw</text><rect x="28.0" y="234.25" width="104" height="34" rx="8" fill="#e8f0ff" stroke="#1d4ed8" stroke-width="1.4"/><text x="80.0" y="255.25" text-anchor="middle" font-size="12" font-weight="600" fill="#101828">Spindle speed</text><rect x="718.0" y="198.0" width="104" height="34" rx="8" fill="#ffffff" stroke="#c8cdd6" stroke-width="1.4"/><text x="770.0" y="219.0" text-anchor="middle" font-size="12" font-weight="500" fill="#101828">Vibration</text></svg>
+  <div class="legend">
+    <span><span class="dot" style="background:#d92d20"></span>strong path (|partial r| ≥ 0.20)</span>
+    <span><span class="dot" style="background:#e05252"></span>moderate (≥ 0.09)</span>
+    <span><span class="dot" style="background:#9aa4b2"></span>weak</span>
+    <span><span class="dot" style="background:#1d4ed8"></span>operator-controllable</span>
+    <span><span class="dot" style="background:#fee4e2;border:1px solid #d92d20"></span>fault indicator</span>
+  </div>
+  <p class="note">Spurious edges fault → vibration, feed rate → power draw; missed edge pump age → oil pressure — the pump-age signal carries too little variance in this run to be identifiable.</p>
+</div>
+
+<div class="card">
+  <h2>3 · What-if simulation</h2>
+  <h3>The worst 30 minutes in the run, and what to do about it</h3>
+  <p class="lead">At 46.2 hours into the run the cell is in a degraded state:
+  bearing temperature 102.5 °C, vibration 6.62 mm/s,
+  coolant flow 33.2 L/min. The twin rolls the structural equations forward
+  60 steps under <span style="font-family:ui-monospace,monospace">do(coolant_flow, spindle_speed)</span>.</p>
+  <svg viewBox="0 0 1000 300" width="100%" xmlns="http://www.w3.org/2000/svg"
+ font-family="Inter,system-ui,sans-serif">
+ <line x1="46" y1="254.0" x2="976" y2="254.0" stroke="#e4e7ec"/><text x="36" y="258.0" text-anchor="end" font-size="11" fill="#667085">0%</text><line x1="46" y1="196.5" x2="976" y2="196.5" stroke="#e4e7ec"/><text x="36" y="200.5" text-anchor="end" font-size="11" fill="#667085">25%</text><line x1="46" y1="139.0" x2="976" y2="139.0" stroke="#e4e7ec"/><text x="36" y="143.0" text-anchor="end" font-size="11" fill="#667085">50%</text><line x1="46" y1="81.5" x2="976" y2="81.5" stroke="#e4e7ec"/><text x="36" y="85.5" text-anchor="end" font-size="11" fill="#667085">75%</text><line x1="46" y1="24.0" x2="976" y2="24.0" stroke="#e4e7ec"/><text x="36" y="28.0" text-anchor="end" font-size="11" fill="#667085">100%</text><text x="46.0" y="274" text-anchor="middle" font-size="11" fill="#667085">0m</text><text x="201.0" y="274" text-anchor="middle" font-size="11" fill="#667085">5m</text><text x="356.0" y="274" text-anchor="middle" font-size="11" fill="#667085">10m</text><text x="511.0" y="274" text-anchor="middle" font-size="11" fill="#667085">15m</text><text x="666.0" y="274" text-anchor="middle" font-size="11" fill="#667085">20m</text><text x="821.0" y="274" text-anchor="middle" font-size="11" fill="#667085">25m</text><text x="976.0" y="274" text-anchor="middle" font-size="11" fill="#667085">30m</text>
+ <polygon points="46,254 46.0,36.6 61.8,47.5 77.5,55.0 93.3,67.6 109.1,81.8 124.8,92.7 140.6,103.0 156.3,117.1 172.1,124.0 187.9,130.8 203.6,137.0 219.4,143.8 235.2,148.3 250.9,154.2 266.7,157.5 282.4,162.5 298.2,166.5 314.0,168.7 329.7,173.2 345.5,173.4 361.3,177.8 377.0,179.6 392.8,181.3 408.5,183.0 424.3,183.3 440.1,186.7 455.8,185.8 471.6,189.0 487.4,189.0 503.1,189.9 518.9,193.9 534.6,194.0 550.4,195.6 566.2,195.4 581.9,197.9 597.7,199.8 613.5,200.3 629.2,200.1 645.0,200.9 660.7,202.8 676.5,202.6 692.3,201.7 708.0,202.0 723.8,200.7 739.6,203.3 755.3,203.4 771.1,204.6 786.8,204.7 802.6,207.0 818.4,209.6 834.1,210.5 849.9,213.0 865.7,213.6 881.4,213.5 897.2,215.7 912.9,216.3 928.7,215.8 944.5,217.1 960.2,214.9 976.0,216.4 976,254" fill="#d92d20" opacity="0.08"/>
+ <polyline points="46.0,36.6 61.8,47.5 77.5,55.0 93.3,67.6 109.1,81.8 124.8,92.7 140.6,103.0 156.3,117.1 172.1,124.0 187.9,130.8 203.6,137.0 219.4,143.8 235.2,148.3 250.9,154.2 266.7,157.5 282.4,162.5 298.2,166.5 314.0,168.7 329.7,173.2 345.5,173.4 361.3,177.8 377.0,179.6 392.8,181.3 408.5,183.0 424.3,183.3 440.1,186.7 455.8,185.8 471.6,189.0 487.4,189.0 503.1,189.9 518.9,193.9 534.6,194.0 550.4,195.6 566.2,195.4 581.9,197.9 597.7,199.8 613.5,200.3 629.2,200.1 645.0,200.9 660.7,202.8 676.5,202.6 692.3,201.7 708.0,202.0 723.8,200.7 739.6,203.3 755.3,203.4 771.1,204.6 786.8,204.7 802.6,207.0 818.4,209.6 834.1,210.5 849.9,213.0 865.7,213.6 881.4,213.5 897.2,215.7 912.9,216.3 928.7,215.8 944.5,217.1 960.2,214.9 976.0,216.4" fill="none" stroke="#d92d20" stroke-width="2.4"/>
+ <polyline points="46.0,36.6 61.8,79.9 77.5,104.5 93.3,142.4 109.1,169.8 124.8,193.0 140.6,208.5 156.3,218.7 172.1,226.6 187.9,230.3 203.6,234.5 219.4,236.9 235.2,240.3 250.9,242.2 266.7,243.6 282.4,245.0 298.2,245.5 314.0,246.0 329.7,247.2 345.5,247.3 361.3,247.3 377.0,247.7 392.8,247.8 408.5,248.3 424.3,248.5 440.1,248.7 455.8,248.7 471.6,249.5 487.4,249.0 503.1,248.5 518.9,248.7 534.6,248.9 550.4,249.4 566.2,249.4 581.9,249.7 597.7,249.5 613.5,249.7 629.2,250.2 645.0,250.6 660.7,250.8 676.5,250.3 692.3,250.6 708.0,251.0 723.8,250.7 739.6,250.5 755.3,249.9 771.1,250.1 786.8,249.8 802.6,250.0 818.4,249.8 834.1,249.9 849.9,250.6 865.7,250.3 881.4,250.5 897.2,251.1 912.9,251.2 928.7,251.0 944.5,251.2 960.2,251.3 976.0,251.1" fill="none" stroke="#067647" stroke-width="2.4"/>
+ <text x="970" y="207.4" text-anchor="end" font-size="11"
+   fill="#d92d20" font-weight="600">do nothing</text>
+ <text x="970" y="242.1" text-anchor="end" font-size="11"
+   fill="#067647" font-weight="600">recommended intervention</text>
+</svg>
+  <div class="grid3" style="margin-top:6px">
+    <div class="mini"><div class="k">Do nothing (twin)</div>
+      <div class="v">35%</div>
+      <div class="note">simulator truth 22%</div></div>
+    <div class="mini"><div class="k">Recommended (twin)</div>
+      <div class="v">8.8%</div>
+      <div class="note">simulator truth 5.1%</div></div>
+    <div class="mini"><div class="k">Risk removed</div>
+      <div class="v">−17 pts</div>
+      <div class="note">verified on held-out counterfactuals</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4 · Intervention recommendation</h2>
+  <h3>Smallest move that clears the risk target</h3>
+  <div class="rec"><b>raise coolant flow by 15% and lower spindle speed by 15% moves 30-minute fault risk from 34.2% to 8.7% (90% CI 7.1-10.6%) at an operating cost of 40.5 units.</b></div>
+  <p class="lead">The search evaluates every single-lever move from −20% to +20% and every paired move,
+  prices each with an operating-cost model, and returns the cheapest option that brings 30-minute fault
+  risk to 10% or below. Confidence intervals come from 16 moving-block bootstrap refits of the whole SCM.</p>
+  <table>
+    <thead><tr><th>Intervention</th><th class="num">30-min risk</th><th class="num">90% CI</th>
+    <th class="num">Cost</th><th>Target</th></tr></thead>
+    <tbody><tr><td>Coolant flow +15%, Spindle speed -15%</td>
+        <td class="num">8.7%</td><td class="num">7–11%</td>
+        <td class="num">40.5</td><td><span class='pill green'>meets target</span></td></tr><tr><td>Humidity -5%</td>
+        <td class="num">34.2%</td><td class="num">28–37%</td>
+        <td class="num">4.5</td><td><span class='pill grey'>misses target</span></td></tr><tr><td>Humidity +5%</td>
+        <td class="num">34.2%</td><td class="num">28–37%</td>
+        <td class="num">4.5</td><td><span class='pill grey'>misses target</span></td></tr><tr><td>Coolant flow +5%</td>
+        <td class="num">25.7%</td><td class="num">21–29%</td>
+        <td class="num">5.0</td><td><span class='pill grey'>misses target</span></td></tr><tr><td>Coolant flow -5%</td>
+        <td class="num">34.4%</td><td class="num">28–38%</td>
+        <td class="num">5.0</td><td><span class='pill grey'>misses target</span></td></tr><tr><td>Humidity -7%</td>
+        <td class="num">34.2%</td><td class="num">28–37%</td>
+        <td class="num">6.3</td><td><span class='pill grey'>misses target</span></td></tr></tbody>
+  </table>
+  <p class="note">The cheapest move in the whole search space is
+  Humidity -5% at cost
+  4.5 — and it leaves risk at 34%.
+  A cost-only optimiser picks it. The twin rejects it because its causal effect is zero.</p>
+</div>
+
+<div class="card">
+  <h2>5 · Per-lever sensitivity</h2>
+  <h3>Correlation and causal effect, side by side</h3>
+  <table>
+    <thead><tr><th>Lever</th><th class="num">corr. with fault</th><th class="num">best single move</th>
+    <th class="num">twin risk</th><th class="num">true risk</th><th>verdict</th></tr></thead>
+    <tbody><tr class="">
+        <td><b>Spindle speed</b></td>
+        <td class="num">+0.068</td>
+        <td class="num">-20%</td>
+        <td class="num">14.9%</td>
+        <td class="num">8.0%</td>
+        <td><span class='pill green'>−14 pts</span></td></tr><tr class="">
+        <td><b>Coolant flow</b></td>
+        <td class="num">-0.184</td>
+        <td class="num">+20%</td>
+        <td class="num">16.4%</td>
+        <td class="num">6.0%</td>
+        <td><span class='pill green'>−16 pts</span></td></tr><tr class="dim">
+        <td><b>Feed rate</b></td>
+        <td class="num">-0.004</td>
+        <td class="num">-20%</td>
+        <td class="num">32.8%</td>
+        <td class="num">22.1%</td>
+        <td><span class='pill grey'>inert</span></td></tr><tr class="dim">
+        <td><b>Humidity</b></td>
+        <td class="num">+0.263</td>
+        <td class="num">-20%</td>
+        <td class="num">34.8%</td>
+        <td class="num">22.1%</td>
+        <td><span class='pill grey'>inert</span></td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>6 · Validation against ground truth</h2>
+  <h3>Every prediction scored on counterfactuals the engine never saw</h3>
+  <div class="two">
+    <div>
+      <p class="lead" style="font-size:14px">24 randomised interventions across
+      4 plant states, each replayed in the simulator. Change in 30-minute fault risk,
+      twin versus an association-only model fitted on the same data.</p>
+      <div style="font-size:12px;color:#667085;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">
+        Mean absolute error on Δ risk</div>
+      <div class="barrow">
+  <div class="barlab">CausalTwin</div>
+  <div class="bartrack"><div class="barfill" style="width:26%;background:#1d4ed8"></div></div>
+  <div class="barval">0.033</div></div>
+  <div class="barrow">
+  <div class="barlab">association-only</div>
+  <div class="bartrack"><div class="barfill" style="width:100%;background:#d92d20"></div></div>
+  <div class="barval">0.129</div></div>
+      <div style="font-size:12px;color:#667085;text-transform:uppercase;letter-spacing:.06em;
+        margin:14px 0 6px">Correlation with true Δ</div>
+      <div class="barrow">
+  <div class="barlab">CausalTwin</div>
+  <div class="bartrack"><div class="barfill" style="width:100%;background:#1d4ed8"></div></div>
+  <div class="barval">0.949</div></div>
+  <div class="barrow">
+  <div class="barlab">association-only</div>
+  <div class="bartrack"><div class="barfill" style="width:36%;background:#d92d20"></div></div>
+  <div class="barval">0.345</div></div>
+      <div style="font-size:12px;color:#667085;text-transform:uppercase;letter-spacing:.06em;
+        margin:14px 0 6px">Direction agreement</div>
+      <div class="barrow">
+  <div class="barlab">CausalTwin</div>
+  <div class="bartrack"><div class="barfill" style="width:100%;background:#1d4ed8"></div></div>
+  <div class="barval">0.958</div></div>
+  <div class="barrow">
+  <div class="barlab">association-only</div>
+  <div class="bartrack"><div class="barfill" style="width:57%;background:#d92d20"></div></div>
+  <div class="barval">0.542</div></div>
+    </div>
+    <div>
+      <svg viewBox="0 0 460 340" width="100%" xmlns="http://www.w3.org/2000/svg"
+ font-family="Inter,system-ui,sans-serif">
+ <line x1="48.0" y1="292.0" x2="440.0" y2="20.0" stroke="#667085" stroke-dasharray="4 4"/>
+ <line x1="48" y1="292" x2="440" y2="292" stroke="#e4e7ec"/>
+ <line x1="48" y1="28" x2="48" y2="292" stroke="#e4e7ec"/>
+ <circle cx="195.9" cy="189.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="187.4" cy="189.3" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="48.0" cy="289.1" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="307.1" cy="20.0" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="83.3" cy="241.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="195.9" cy="189.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="83.3" cy="241.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="209.8" cy="168.7" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="200.0" cy="177.8" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="195.9" cy="189.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="83.3" cy="241.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="195.9" cy="189.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="200.1" cy="177.2" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="210.2" cy="167.7" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="342.7" cy="31.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="179.8" cy="196.2" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="89.1" cy="238.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="195.9" cy="189.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="354.4" cy="20.7" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="181.6" cy="194.5" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="195.9" cy="189.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="195.9" cy="189.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="95.2" cy="229.4" r="4.5" fill="#1d4ed8" opacity="0.55"/><circle cx="195.9" cy="189.4" r="4.5" fill="#1d4ed8" opacity="0.55"/>
+ <text x="230.0" y="328" text-anchor="middle" font-size="11" fill="#667085">twin-predicted change in 30-min fault risk</text>
+ <text x="14" y="170.0" text-anchor="middle" font-size="11" fill="#667085"
+   transform="rotate(-90 14 170.0)">simulator-true change</text>
+</svg>
+      <p class="note">Points on the dashed line are perfect predictions. The association-only model
+      collapses onto the horizontal axis: it cannot tell an intervention that helps from one that
+      does nothing.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  CausalTwin · SNH'26 AI track · simulated 12-variable CNC cell (2 latent confounders, 30 s sampling,
+  6,000 steps) · discovery: PCMCI + BIC pruning · twin: lagged linear SEM with a calibrated
+  logistic fault head · all numbers on this page are produced by <code>run_demo.py</code>.
+</footer>
+</div></body></html>

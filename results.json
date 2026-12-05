@@ -1,0 +1,1166 @@
+{
+  "meta": {
+    "n_rows": 6000,
+    "horizon_steps": 60,
+    "horizon_minutes": 30,
+    "base_fault_rate": 0.0848,
+    "runtime_sec": 11.5,
+    "max_lag": 2,
+    "n_eff": 464.6
+  },
+  "operating_point": {
+    "ambient_temp": 31.809,
+    "humidity": 54.324,
+    "coolant_flow": 38.967,
+    "spindle_speed": 7961.315,
+    "feed_rate": 218.977,
+    "pump_age": 0.562,
+    "load": 70.185,
+    "oil_pressure": 4.559,
+    "bearing_temp": 69.3,
+    "vibration": 2.93,
+    "power_draw": 10.951,
+    "failure": 0.085
+  },
+  "correlation": {
+    "vibration": 0.433,
+    "bearing_temp": 0.4298,
+    "ambient_temp": 0.2955,
+    "humidity": 0.2634,
+    "load": 0.123,
+    "power_draw": 0.1183,
+    "spindle_speed": 0.0682,
+    "pump_age": 0.0109,
+    "feed_rate": -0.0035,
+    "oil_pressure": -0.1352,
+    "coolant_flow": -0.1845
+  },
+  "graph": {
+    "metrics": {
+      "tp": 15,
+      "n_found": 17,
+      "n_true": 16,
+      "precision": 0.8824,
+      "recall": 0.9375,
+      "f1": 0.9091,
+      "missed": [
+        [
+          "pump_age",
+          "oil_pressure"
+        ]
+      ],
+      "spurious": [
+        [
+          "failure",
+          "vibration"
+        ],
+        [
+          "feed_rate",
+          "power_draw"
+        ]
+      ]
+    },
+    "edges": [
+      {
+        "cause": "coolant_flow",
+        "effect": "bearing_temp",
+        "lag": 1,
+        "r": 0.098,
+        "p": 3.3084646133829665e-14
+      },
+      {
+        "cause": "ambient_temp",
+        "effect": "bearing_temp",
+        "lag": 1,
+        "r": 0.097,
+        "p": 6.372680161348399e-14
+      },
+      {
+        "cause": "spindle_speed",
+        "effect": "bearing_temp",
+        "lag": 1,
+        "r": 0.096,
+        "p": 7.971401316808624e-14
+      },
+      {
+        "cause": "load",
+        "effect": "bearing_temp",
+        "lag": 1,
+        "r": 0.093,
+        "p": 6.477041125663163e-13
+      },
+      {
+        "cause": "bearing_temp",
+        "effect": "failure",
+        "lag": 1,
+        "r": 0.131,
+        "p": 0.0
+      },
+      {
+        "cause": "vibration",
+        "effect": "failure",
+        "lag": 1,
+        "r": 0.102,
+        "p": 2.6645352591003757e-15
+      },
+      {
+        "cause": "coolant_flow",
+        "effect": "failure",
+        "lag": 1,
+        "r": 0.075,
+        "p": 5.995815399728599e-09
+      },
+      {
+        "cause": "vibration",
+        "effect": "failure",
+        "lag": 2,
+        "r": 0.047,
+        "p": 0.00026163405191814704
+      },
+      {
+        "cause": "bearing_temp",
+        "effect": "failure",
+        "lag": 2,
+        "r": 0.044,
+        "p": 0.0006473042102890236
+      },
+      {
+        "cause": "coolant_flow",
+        "effect": "failure",
+        "lag": 2,
+        "r": 0.04,
+        "p": 0.0018683623236201985
+      },
+      {
+        "cause": "ambient_temp",
+        "effect": "humidity",
+        "lag": 1,
+        "r": 0.082,
+        "p": 2.4326984870981505e-10
+      },
+      {
+        "cause": "spindle_speed",
+        "effect": "load",
+        "lag": 1,
+        "r": 0.149,
+        "p": 0.0
+      },
+      {
+        "cause": "feed_rate",
+        "effect": "load",
+        "lag": 1,
+        "r": 0.092,
+        "p": 8.972822485020515e-13
+      },
+      {
+        "cause": "coolant_flow",
+        "effect": "oil_pressure",
+        "lag": 1,
+        "r": 0.114,
+        "p": 0.0
+      },
+      {
+        "cause": "load",
+        "effect": "power_draw",
+        "lag": 1,
+        "r": 0.234,
+        "p": 0.0
+      },
+      {
+        "cause": "spindle_speed",
+        "effect": "power_draw",
+        "lag": 1,
+        "r": 0.111,
+        "p": 0.0
+      },
+      {
+        "cause": "feed_rate",
+        "effect": "power_draw",
+        "lag": 2,
+        "r": 0.041,
+        "p": 0.0014502446749720121
+      },
+      {
+        "cause": "bearing_temp",
+        "effect": "vibration",
+        "lag": 1,
+        "r": 0.239,
+        "p": 0.0
+      },
+      {
+        "cause": "spindle_speed",
+        "effect": "vibration",
+        "lag": 1,
+        "r": 0.13,
+        "p": 0.0
+      },
+      {
+        "cause": "bearing_temp",
+        "effect": "vibration",
+        "lag": 2,
+        "r": 0.049,
+        "p": 0.00012708976810271722
+      },
+      {
+        "cause": "failure",
+        "effect": "vibration",
+        "lag": 2,
+        "r": 0.043,
+        "p": 0.0008085125334538201
+      }
+    ],
+    "self_edges": [
+      {
+        "cause": "ambient_temp",
+        "effect": "ambient_temp",
+        "lag": 1,
+        "r": 0.697
+      },
+      {
+        "cause": "bearing_temp",
+        "effect": "bearing_temp",
+        "lag": 1,
+        "r": 0.58
+      },
+      {
+        "cause": "coolant_flow",
+        "effect": "coolant_flow",
+        "lag": 1,
+        "r": 0.678
+      },
+      {
+        "cause": "failure",
+        "effect": "failure",
+        "lag": 1,
+        "r": 0.247
+      },
+      {
+        "cause": "failure",
+        "effect": "failure",
+        "lag": 2,
+        "r": 0.171
+      },
+      {
+        "cause": "feed_rate",
+        "effect": "feed_rate",
+        "lag": 1,
+        "r": 0.652
+      },
+      {
+        "cause": "humidity",
+        "effect": "humidity",
+        "lag": 1,
+        "r": 0.648
+      },
+      {
+        "cause": "load",
+        "effect": "load",
+        "lag": 1,
+        "r": 0.565
+      },
+      {
+        "cause": "oil_pressure",
+        "effect": "oil_pressure",
+        "lag": 1,
+        "r": 0.6
+      },
+      {
+        "cause": "power_draw",
+        "effect": "power_draw",
+        "lag": 1,
+        "r": 0.572
+      },
+      {
+        "cause": "pump_age",
+        "effect": "pump_age",
+        "lag": 1,
+        "r": 0.705
+      },
+      {
+        "cause": "spindle_speed",
+        "effect": "spindle_speed",
+        "lag": 1,
+        "r": 0.655
+      },
+      {
+        "cause": "vibration",
+        "effect": "vibration",
+        "lag": 1,
+        "r": 0.6
+      }
+    ],
+    "true_edges": [
+      [
+        "ambient_temp",
+        "bearing_temp"
+      ],
+      [
+        "ambient_temp",
+        "humidity"
+      ],
+      [
+        "bearing_temp",
+        "failure"
+      ],
+      [
+        "bearing_temp",
+        "vibration"
+      ],
+      [
+        "coolant_flow",
+        "bearing_temp"
+      ],
+      [
+        "coolant_flow",
+        "failure"
+      ],
+      [
+        "coolant_flow",
+        "oil_pressure"
+      ],
+      [
+        "feed_rate",
+        "load"
+      ],
+      [
+        "load",
+        "bearing_temp"
+      ],
+      [
+        "load",
+        "power_draw"
+      ],
+      [
+        "pump_age",
+        "oil_pressure"
+      ],
+      [
+        "spindle_speed",
+        "bearing_temp"
+      ],
+      [
+        "spindle_speed",
+        "load"
+      ],
+      [
+        "spindle_speed",
+        "power_draw"
+      ],
+      [
+        "spindle_speed",
+        "vibration"
+      ],
+      [
+        "vibration",
+        "failure"
+      ]
+    ]
+  },
+  "incident": {
+    "t_star": 5548,
+    "hours_into_run": 46.23,
+    "state": {
+      "ambient_temp": 40.166,
+      "humidity": 100.44,
+      "coolant_flow": 33.226,
+      "spindle_speed": 8015.72,
+      "feed_rate": 237.179,
+      "pump_age": 0.568,
+      "tool_wear": 0.478,
+      "load": 80.049,
+      "oil_pressure": 3.355,
+      "bearing_temp": 102.506,
+      "vibration": 6.623,
+      "power_draw": 9.45,
+      "failure": 1.0
+    },
+    "base_risk_twin": 0.3468,
+    "base_risk_true": 0.2209,
+    "risk_steps": [
+      0.9451,
+      0.8977,
+      0.8654,
+      0.8105,
+      0.7489,
+      0.7011,
+      0.6566,
+      0.5952,
+      0.5651,
+      0.5356,
+      0.5089,
+      0.479,
+      0.4595,
+      0.434,
+      0.4197,
+      0.3978,
+      0.3804,
+      0.3707,
+      0.3512,
+      0.3505,
+      0.3314,
+      0.3236,
+      0.3163,
+      0.3089,
+      0.3075,
+      0.2925,
+      0.2964,
+      0.2827,
+      0.2826,
+      0.2789,
+      0.2615,
+      0.261,
+      0.2541,
+      0.2549,
+      0.2437,
+      0.2355,
+      0.2334,
+      0.2343,
+      0.231,
+      0.2228,
+      0.2235,
+      0.2273,
+      0.2259,
+      0.2318,
+      0.2205,
+      0.2198,
+      0.2147,
+      0.2143,
+      0.2044,
+      0.1929,
+      0.189,
+      0.1782,
+      0.1758,
+      0.1763,
+      0.1665,
+      0.1639,
+      0.1659,
+      0.1604,
+      0.1698,
+      0.1634
+    ],
+    "cf_risk_steps": [
+      0.9451,
+      0.7571,
+      0.65,
+      0.4852,
+      0.3659,
+      0.2654,
+      0.1978,
+      0.1535,
+      0.1191,
+      0.1031,
+      0.0848,
+      0.0742,
+      0.0597,
+      0.0511,
+      0.0452,
+      0.0391,
+      0.0371,
+      0.0349,
+      0.0294,
+      0.0291,
+      0.0293,
+      0.0275,
+      0.027,
+      0.0249,
+      0.0239,
+      0.0231,
+      0.0229,
+      0.0195,
+      0.0218,
+      0.0238,
+      0.0231,
+      0.0222,
+      0.0201,
+      0.02,
+      0.0189,
+      0.0196,
+      0.0186,
+      0.0167,
+      0.0147,
+      0.0137,
+      0.0163,
+      0.0146,
+      0.0132,
+      0.0144,
+      0.0154,
+      0.018,
+      0.0171,
+      0.0184,
+      0.0175,
+      0.0182,
+      0.0179,
+      0.0147,
+      0.0163,
+      0.0154,
+      0.0128,
+      0.012,
+      0.0131,
+      0.012,
+      0.0119,
+      0.0126
+    ],
+    "cf_risk_twin": 0.0877,
+    "cf_risk_true": 0.0515,
+    "bearing_temp_base": [
+      102.33,
+      101.82,
+      100.54,
+      99.72,
+      98.43,
+      97.49,
+      96.22,
+      95.28,
+      94.61,
+      93.61,
+      92.98,
+      92.04,
+      91.2,
+      90.96,
+      90.25,
+      89.68,
+      89.14,
+      88.26,
+      88.53,
+      87.78,
+      87.08,
+      86.61,
+      86.38,
+      86.06,
+      85.37,
+      85.55,
+      84.79,
+      84.66,
+      84.64,
+      84.19,
+      83.64,
+      83.49,
+      83.46,
+      83.14,
+      82.47,
+      82.28,
+      82.3,
+      82.12,
+      82.17,
+      81.89,
+      81.58,
+      81.69,
+      81.64,
+      81.28,
+      80.88,
+      80.85,
+      80.58,
+      80.34,
+      79.66,
+      79.3,
+      78.57,
+      78.48,
+      78.18,
+      78.33,
+      78.49,
+      78.46,
+      77.7,
+      77.67,
+      77.75,
+      77.87
+    ],
+    "bearing_temp_cf": [
+      102.33,
+      98.14,
+      94.1,
+      91.21,
+      88.41,
+      86.42,
+      84.45,
+      83.05,
+      82.12,
+      80.9,
+      80.16,
+      79.16,
+      78.3,
+      77.99,
+      77.27,
+      76.7,
+      76.19,
+      75.36,
+      75.63,
+      74.91,
+      74.19,
+      73.73,
+      73.48,
+      73.19,
+      72.57,
+      72.8,
+      72.03,
+      71.95,
+      71.91,
+      71.51,
+      71.1,
+      71.01,
+      70.99,
+      70.7,
+      70.07,
+      69.86,
+      69.86,
+      69.67,
+      69.74,
+      69.45,
+      69.11,
+      69.16,
+      69.08,
+      68.68,
+      68.33,
+      68.34,
+      68.09,
+      67.88,
+      67.33,
+      67.05,
+      66.47,
+      66.43,
+      66.13,
+      66.23,
+      66.42,
+      66.4,
+      65.61,
+      65.53,
+      65.54,
+      65.6
+    ],
+    "vibration_base": [
+      6.67,
+      6.69,
+      6.47,
+      6.29,
+      6.11,
+      5.93,
+      5.78,
+      5.65,
+      5.55,
+      5.45,
+      5.33,
+      5.25,
+      5.13,
+      5.04,
+      4.97,
+      4.88,
+      4.84,
+      4.79,
+      4.71,
+      4.63,
+      4.62,
+      4.55,
+      4.5,
+      4.48,
+      4.42,
+      4.41,
+      4.37,
+      4.34,
+      4.32,
+      4.28,
+      4.22,
+      4.16,
+      4.17,
+      4.12,
+      4.09,
+      4.1,
+      4.05,
+      4.03,
+      4.0,
+      4.03,
+      4.03,
+      3.99,
+      3.99,
+      3.96,
+      3.96,
+      3.92,
+      3.93,
+      3.92,
+      3.85,
+      3.84,
+      3.82,
+      3.76,
+      3.75,
+      3.66,
+      3.61,
+      3.63,
+      3.66,
+      3.65,
+      3.6,
+      3.63
+    ],
+    "vibration_cf": [
+      6.67,
+      6.52,
+      6.08,
+      5.67,
+      5.28,
+      4.91,
+      4.6,
+      4.33,
+      4.11,
+      3.92,
+      3.72,
+      3.59,
+      3.44,
+      3.32,
+      3.22,
+      3.11,
+      3.07,
+      3.0,
+      2.93,
+      2.84,
+      2.84,
+      2.76,
+      2.71,
+      2.69,
+      2.63,
+      2.62,
+      2.58,
+      2.57,
+      2.54,
+      2.51,
+      2.46,
+      2.41,
+      2.43,
+      2.39,
+      2.37,
+      2.38,
+      2.33,
+      2.31,
+      2.28,
+      2.31,
+      2.31,
+      2.26,
+      2.26,
+      2.23,
+      2.24,
+      2.21,
+      2.22,
+      2.21,
+      2.16,
+      2.14,
+      2.13,
+      2.09,
+      2.08,
+      1.99,
+      1.95,
+      1.97,
+      2.0,
+      1.99,
+      1.94,
+      1.97
+    ]
+  },
+  "recommendation": {
+    "best_moves": {
+      "coolant_flow": 15,
+      "spindle_speed": -15
+    },
+    "best_do": {
+      "coolant_flow": 44.81,
+      "spindle_speed": 6767.12
+    },
+    "explanation": "raise coolant flow by 15% and lower spindle speed by 15% moves 30-minute fault risk from 34.2% to 8.7% (90% CI 7.1-10.6%) at an operating cost of 40.5 units.",
+    "table": [
+      {
+        "risk": 0.08745343909368027,
+        "reduction": 0.25470373269408264,
+        "cost": 40.5,
+        "feasible": true,
+        "ci_low": 0.07061086569171483,
+        "ci_high": 0.10613938884819486,
+        "moves": {
+          "coolant_flow": 15,
+          "spindle_speed": -15
+        }
+      },
+      {
+        "risk": 0.3421571717877629,
+        "reduction": 0.0,
+        "cost": 4.5,
+        "feasible": false,
+        "ci_low": 0.27983860391504833,
+        "ci_high": 0.37122085338240607,
+        "moves": {
+          "humidity": -5
+        }
+      },
+      {
+        "risk": 0.3421571717877629,
+        "reduction": 0.0,
+        "cost": 4.5,
+        "feasible": false,
+        "ci_low": 0.27983860391504833,
+        "ci_high": 0.37122085338240607,
+        "moves": {
+          "humidity": 5
+        }
+      },
+      {
+        "risk": 0.25742958877663014,
+        "reduction": 0.08472758301113276,
+        "cost": 5.0,
+        "feasible": false,
+        "ci_low": 0.2054416093916065,
+        "ci_high": 0.2900932509268338,
+        "moves": {
+          "coolant_flow": 5
+        }
+      },
+      {
+        "risk": 0.3444377520458042,
+        "reduction": -0.002280580258041287,
+        "cost": 5.0,
+        "feasible": false,
+        "ci_low": 0.2840516697188782,
+        "ci_high": 0.3784973128160378,
+        "moves": {
+          "coolant_flow": -5
+        }
+      },
+      {
+        "risk": 0.3421571717877629,
+        "reduction": 0.0,
+        "cost": 6.3,
+        "feasible": false,
+        "ci_low": 0.27983860391504833,
+        "ci_high": 0.37122085338240607,
+        "moves": {
+          "humidity": -7
+        }
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "var": "spindle_speed",
+      "best_delta": -20,
+      "twin_risk": 0.1495,
+      "true_risk": 0.0796,
+      "corr": 0.0682,
+      "cost": 34.0
+    },
+    {
+      "var": "coolant_flow",
+      "best_delta": 20,
+      "twin_risk": 0.1638,
+      "true_risk": 0.0605,
+      "corr": -0.1845,
+      "cost": 20.0
+    },
+    {
+      "var": "feed_rate",
+      "best_delta": -20,
+      "twin_risk": 0.3275,
+      "true_risk": 0.2209,
+      "corr": -0.0035,
+      "cost": 30.0
+    },
+    {
+      "var": "humidity",
+      "best_delta": -20,
+      "twin_risk": 0.3479,
+      "true_risk": 0.2209,
+      "corr": 0.2634,
+      "cost": 18.0
+    }
+  ],
+  "cheapest_trap": {
+    "moves": {
+      "humidity": -5
+    },
+    "cost": 4.5,
+    "risk": 0.3422
+  },
+  "validation": {
+    "benchmark": {
+      "n_cases": 24,
+      "delta_mae_twin": 0.0334,
+      "delta_mae_naive": 0.1292,
+      "delta_sign_twin": 0.958,
+      "delta_sign_naive": 0.542,
+      "delta_corr_twin": 0.949,
+      "delta_corr_naive": 0.345,
+      "mae_twin": 0.0353,
+      "mae_naive": 0.2496,
+      "corr_twin": 0.951,
+      "corr_naive": 0.896,
+      "sign_agreement_twin": 0.958,
+      "sign_agreement_naive": 0.333,
+      "rows": [
+        {
+          "var": "humidity",
+          "delta_pct": 10.0,
+          "twin": 0.3541,
+          "naive": 0.0713,
+          "true": 0.3143,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.2954
+        },
+        {
+          "var": "feed_rate",
+          "delta_pct": -10.0,
+          "twin": 0.3423,
+          "naive": 0.0827,
+          "true": 0.3146,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.0865
+        },
+        {
+          "var": "spindle_speed",
+          "delta_pct": -20.0,
+          "twin": 0.1483,
+          "naive": 0.0488,
+          "true": 0.1144,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.0833
+        },
+        {
+          "var": "coolant_flow",
+          "delta_pct": -20.0,
+          "twin": 0.5089,
+          "naive": 0.136,
+          "true": 0.6541,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.1133
+        },
+        {
+          "var": "coolant_flow",
+          "delta_pct": 15.0,
+          "twin": 0.1974,
+          "naive": 0.0379,
+          "true": 0.21,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.1133
+        },
+        {
+          "var": "humidity",
+          "delta_pct": 15.0,
+          "twin": 0.3541,
+          "naive": 0.0792,
+          "true": 0.3143,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.2954
+        },
+        {
+          "var": "coolant_flow",
+          "delta_pct": 15.0,
+          "twin": 0.1974,
+          "naive": 0.0379,
+          "true": 0.21,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.1133
+        },
+        {
+          "var": "feed_rate",
+          "delta_pct": 20.0,
+          "twin": 0.3735,
+          "naive": 0.089,
+          "true": 0.3558,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.0865
+        },
+        {
+          "var": "feed_rate",
+          "delta_pct": 7.0,
+          "twin": 0.3598,
+          "naive": 0.0862,
+          "true": 0.3376,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.0865
+        },
+        {
+          "var": "humidity",
+          "delta_pct": 10.0,
+          "twin": 0.3541,
+          "naive": 0.0713,
+          "true": 0.3143,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.2954
+        },
+        {
+          "var": "coolant_flow",
+          "delta_pct": 15.0,
+          "twin": 0.1974,
+          "naive": 0.0379,
+          "true": 0.21,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.1133
+        },
+        {
+          "var": "humidity",
+          "delta_pct": 15.0,
+          "twin": 0.3541,
+          "naive": 0.0792,
+          "true": 0.3143,
+          "base_twin": 0.3541,
+          "base_true": 0.3143,
+          "base_naive": 0.2954
+        },
+        {
+          "var": "feed_rate",
+          "delta_pct": 7.0,
+          "twin": 0.3681,
+          "naive": 0.0862,
+          "true": 0.3666,
+          "base_twin": 0.3622,
+          "base_true": 0.3422,
+          "base_naive": 0.0864
+        },
+        {
+          "var": "feed_rate",
+          "delta_pct": 20.0,
+          "twin": 0.3821,
+          "naive": 0.089,
+          "true": 0.3857,
+          "base_twin": 0.3622,
+          "base_true": 0.3422,
+          "base_naive": 0.0864
+        },
+        {
+          "var": "spindle_speed",
+          "delta_pct": 15.0,
+          "twin": 0.5666,
+          "naive": 0.119,
+          "true": 0.6592,
+          "base_twin": 0.3622,
+          "base_true": 0.3422,
+          "base_naive": 0.0864
+        },
+        {
+          "var": "feed_rate",
+          "delta_pct": -20.0,
+          "twin": 0.3399,
+          "naive": 0.0807,
+          "true": 0.3285,
+          "base_twin": 0.3622,
+          "base_true": 0.3422,
+          "base_naive": 0.0864
+        },
+        {
+          "var": "coolant_flow",
+          "delta_pct": 15.0,
+          "twin": 0.2136,
+          "naive": 0.0379,
+          "true": 0.2439,
+          "base_twin": 0.3622,
+          "base_true": 0.3422,
+          "base_naive": 0.0894
+        },
+        {
+          "var": "humidity",
+          "delta_pct": 15.0,
+          "twin": 0.3622,
+          "naive": 0.0792,
+          "true": 0.3422,
+          "base_twin": 0.3622,
+          "base_true": 0.3422,
+          "base_naive": 0.2354
+        },
+        {
+          "var": "spindle_speed",
+          "delta_pct": 15.0,
+          "twin": 0.5145,
+          "naive": 0.119,
+          "true": 0.5937,
+          "base_twin": 0.2939,
+          "base_true": 0.2554,
+          "base_naive": 0.0671
+        },
+        {
+          "var": "feed_rate",
+          "delta_pct": -20.0,
+          "twin": 0.274,
+          "naive": 0.0807,
+          "true": 0.2452,
+          "base_twin": 0.2939,
+          "base_true": 0.2554,
+          "base_naive": 0.0849
+        },
+        {
+          "var": "humidity",
+          "delta_pct": 10.0,
+          "twin": 0.2939,
+          "naive": 0.0713,
+          "true": 0.2554,
+          "base_twin": 0.2939,
+          "base_true": 0.2554,
+          "base_naive": 0.2974
+        },
+        {
+          "var": "humidity",
+          "delta_pct": -15.0,
+          "twin": 0.2939,
+          "naive": 0.0417,
+          "true": 0.2554,
+          "base_twin": 0.2939,
+          "base_true": 0.2554,
+          "base_naive": 0.2974
+        },
+        {
+          "var": "coolant_flow",
+          "delta_pct": 15.0,
+          "twin": 0.1538,
+          "naive": 0.0379,
+          "true": 0.1752,
+          "base_twin": 0.2939,
+          "base_true": 0.2554,
+          "base_naive": 0.0874
+        },
+        {
+          "var": "humidity",
+          "delta_pct": 15.0,
+          "twin": 0.2939,
+          "naive": 0.0792,
+          "true": 0.2554,
+          "base_twin": 0.2939,
+          "base_true": 0.2554,
+          "base_naive": 0.2974
+        }
+      ]
+    },
+    "decoy": [
+      {
+        "var": "humidity",
+        "corr": 0.263,
+        "twin_effect": 0.0,
+        "true_effect": -0.0398
+      },
+      {
+        "var": "spindle_speed",
+        "corr": 0.068,
+        "twin_effect": 0.2034,
+        "true_effect": 0.2755
+      },
+      {
+        "var": "feed_rate",
+        "corr": -0.003,
+        "twin_effect": 0.0141,
+        "true_effect": -0.0054
+      },
+      {
+        "var": "coolant_flow",
+        "corr": -0.185,
+        "twin_effect": -0.1567,
+        "true_effect": -0.1441
+      }
+    ]
+  },
+  "cost_model": {
+    "coolant_flow": 1.0,
+    "spindle_speed": 1.7,
+    "feed_rate": 1.5,
+    "humidity": 0.9
+  }
+}
